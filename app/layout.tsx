@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
+import { contactEmail, githubUrl, linkedinUrl } from "@/lib/contact";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -36,9 +37,8 @@ const personSchema = {
   name: "Akash Meena",
   jobTitle: "Full Stack Developer",
   description,
-  ...(process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim()
-    ? { email: `mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL.trim()}` }
-    : {}),
+  ...(contactEmail ? { email: `mailto:${contactEmail}` } : {}),
+  ...((githubUrl || linkedinUrl) ? { sameAs: [githubUrl, linkedinUrl].filter(Boolean) } : {}),
   address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" },
   ...(validSiteUrl ? { url: validSiteUrl } : {}),
 };

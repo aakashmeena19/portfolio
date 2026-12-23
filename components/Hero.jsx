@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { githubUrl, linkedinUrl, contactEmail, contactPhone, phoneHref } from "@/lib/contact";
 
 
 const NODES = {
@@ -130,7 +131,6 @@ function ArchVisual() {
   );
 }
 
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
 const STACK = ["React", "Next.js", "TypeScript", "Node.js", "Go", "PostgreSQL", "Redis", "MCP", "RAG"];
 
 const STATS = [
@@ -171,7 +171,10 @@ export default function Hero() {
           </div>
 
           <div className="mt-5 flex flex-wrap gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-            {EMAIL && <a href={`mailto:${EMAIL}`} className="underline-offset-4 hover:underline">Email me</a>}
+            {contactEmail && <a href={`mailto:${contactEmail}`} className="underline-offset-4 hover:underline">Email me</a>}
+            {contactPhone && <a href={phoneHref} className="underline-offset-4 hover:underline">Call me</a>}
+            {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">GitHub</a>}
+            {linkedinUrl && <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">LinkedIn</a>}
             <span>Jaipur, India</span>
           </div>
 

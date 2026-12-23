@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { contactEmail } from "@/lib/contact";
 
 
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
 
 // size, position, colours, depth (mouse movement), float time
@@ -70,7 +70,7 @@ export default function Contact() {
         <div>
           <h2 className={`font-bold text-4xl tracking-tight sm:text-5xl`}>Let’s talk</h2>
           <p className="mt-3 text-slate-600 dark:text-slate-200">Hiring or have a project? Send me a message.</p>
-          {EMAIL && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Or email <a href={`mailto:${EMAIL}`} className="break-all font-semibold text-slate-900 underline dark:text-white">{EMAIL}</a></p>}
+          {contactEmail && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Or email <a href={`mailto:${contactEmail}`} className="break-all font-semibold text-slate-900 underline dark:text-white">{contactEmail}</a></p>}
         </div>
         <label className="block text-sm font-semibold">Your name<input name="name" required autoComplete="name" placeholder="Priya Sharma" className={field} /></label>
         <label className="block text-sm font-semibold">Your email<input name="email" type="email" required autoComplete="email" placeholder="priya@company.com" className={field} /></label>
@@ -81,8 +81,8 @@ export default function Contact() {
         </button>
         <p role="status" className="min-h-6 text-center text-sm">
           {status === "sent" && "Message sent. I will reply by email."}
-          {status === "error" && (EMAIL ? "Message not sent. Please email me directly." : "Message not sent. Please try again later.")}
-          {status === "unconfigured" && (EMAIL ? "Form email is not configured yet. Please email me directly above." : "Form email is not configured yet. Please try again later.")}
+          {status === "error" && (contactEmail ? "Message not sent. Please email me directly." : "Message not sent. Please try again later.")}
+          {status === "unconfigured" && (contactEmail ? "Form email is not configured yet. Please email me directly above." : "Form email is not configured yet. Please try again later.")}
         </p>
       </form>
     </section>

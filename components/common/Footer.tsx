@@ -1,4 +1,4 @@
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+import { contactEmail, contactPhone, githubUrl, linkedinUrl, phoneHref } from "@/lib/contact";
 const LINKS = [["About", "#about"], ["Experience", "#experience"], ["Projects", "#projects"], ["Contact", "#contact"]];
 const STACK = ["React", "Next.js", "TypeScript", "Node.js", "Go", "PostgreSQL", "Redis", "MCP", "RAG"];
 
@@ -30,7 +30,12 @@ export default function Footer() {
         </nav>
         <div>
           <h3 className="font-bold">Get in touch</h3>
-          {EMAIL && <p className="mt-3"><a href={`mailto:${EMAIL}`} className={`${linkStyle} break-all`}>{EMAIL}</a></p>}
+          {contactEmail && <p className="mt-3"><a href={`mailto:${contactEmail}`} className={`${linkStyle} break-all`}>{contactEmail}</a></p>}
+          {contactPhone && <p className="mt-2"><a href={phoneHref} className={linkStyle}>{contactPhone}</a></p>}
+          {(githubUrl || linkedinUrl) && <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+            {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer" className={linkStyle}>GitHub ↗</a>}
+            {linkedinUrl && <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className={linkStyle}>LinkedIn ↗</a>}
+          </div>}
           <p className="mt-2 text-slate-700 dark:text-slate-300">Jaipur, Rajasthan, India</p>
           <p className="mt-2 text-slate-600 dark:text-slate-400">Open to hearing about jobs and projects.</p>
         </div>
