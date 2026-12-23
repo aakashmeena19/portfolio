@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline { --font-sans: var(--font-figtree); }
+
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+
+html, body, button, input, textarea, select, svg text {
+  font-family: var(--font-figtree), Arial, sans-serif;
+}
+
+body { background: #0b101a; }
+:root:not(.dark) body { background: #fff; }
