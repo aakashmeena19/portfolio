@@ -27,6 +27,12 @@ Fill `.env` locally and set the same values in your hosting provider. Never comm
 
 The sample profile formats are in `.env.example`; leave a value blank until you have the real one. `NEXT_PUBLIC_` values appear on the public site, so do not put secrets in them. Git ignores `.env` and other `.env*` files except `.env.example`. Restart the dev server after editing `.env`. Until the form key is configured, the form shows an email fallback if `NEXT_PUBLIC_CONTACT_EMAIL` is set. The resume download uses `public/Akash_Meena_Resume.pdf`.
 
+## Contact form
+
+Create a Web3Forms access key for the inbox that should receive messages, verify that inbox, and set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in `.env` and your deployment environment. Restart or redeploy after changing it. `NEXT_PUBLIC_CONTACT_EMAIL` only controls the email displayed on the page; it does not choose the form's receiving inbox.
+
+Visitors must enter their name, email, subject, and message. Their subject becomes the email subject. Send a test submission after deployment and check the receiving inbox and spam folder.
+
 ## Project structure
 
 - `app/`: page, 404 routing, layout, global theme/font, and SEO routes.
