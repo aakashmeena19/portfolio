@@ -1,4 +1,5 @@
 import { contactEmail, contactPhone, githubUrl, linkedinUrl, phoneHref } from "@/lib/contact";
+import Image from "next/image";
 const LINKS = [["About", "#about"], ["Experience", "#experience"], ["Projects", "#projects"], ["Contact", "#contact"]];
 const STACK = ["React", "Next.js", "TypeScript", "Node.js", "Go", "PostgreSQL", "Redis", "MCP", "RAG"];
 
@@ -9,7 +10,10 @@ export default function Footer() {
     <footer className="bg-slate-100 text-slate-900 dark:bg-[#0b101a] dark:text-slate-100">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.5fr] lg:px-10">
         <div>
-          <h2 className="text-3xl font-bold">Akash Meena</h2>
+          <div className="flex items-center gap-3">
+            <Image src="/icon.svg" alt="" width={44} height={44} className="size-11 rounded-xl" />
+            <h2 className="text-3xl font-bold">Akash Meena</h2>
+          </div>
           <p className="mt-1 text-lg font-semibold text-violet-700 dark:text-violet-300">Full stack developer</p>
           <p className="mt-3 max-w-[46ch] leading-7 text-slate-600 dark:text-slate-400">
             I build web apps, admin dashboards, REST APIs and AI systems. Currently a Software Developer at Phoenix Advanced Softwares, Jaipur.

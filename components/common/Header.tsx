@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight, Download, Menu, Moon, Sun, X } from "lucide-react";
 
 
@@ -29,8 +30,8 @@ export default function Header() {
   return (
     <header className={` sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 text-slate-950 backdrop-blur-xl dark:border-white/10 dark:bg-[#0b101a]/95 dark:text-white`}>
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-5 px-6 lg:px-10">
-        <a href="#" onClick={() => setMenuOpen(false)} className="group flex shrink-0 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600">
-          <span className={`font-bold relative grid size-10 place-items-center rounded-xl bg-slate-950 text-sm font-bold tracking-[-0.09em] text-white transition-transform duration-200 group-hover:-rotate-6 dark:bg-white dark:text-slate-950`}>AM<span className="absolute -right-1 -top-1 size-2.5 rounded-full border-2 border-white bg-violet-600 dark:border-[#0b101a]" /></span>
+        <a href="#" onClick={() => setMenuOpen(false)} aria-label="Akash Meena home" className="group flex shrink-0 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600">
+          <Image src="/icon.svg" alt="" width={40} height={40} priority className="size-10 rounded-xl transition-transform duration-200 group-hover:-rotate-6" />
           <span className="hidden leading-tight sm:block"><strong className={`font-bold block text-sm tracking-[-0.03em]`}>Akash Meena</strong><span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">Full Stack Developer</span></span>
         </a>
 

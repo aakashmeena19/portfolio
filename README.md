@@ -6,15 +6,15 @@ A responsive portfolio built with Next.js, React, Tailwind CSS, and Three.js. It
 
 ```bash
 npm install
-Copy-Item .env.example .env.local
+Copy-Item .env.example .env
 npm run dev
 ```
 
-On macOS or Linux, use `cp .env.example .env.local` for the copy step.
+On macOS or Linux, use `cp .env.example .env` for the copy step.
 
 ## Environment variables
 
-Fill `.env.local` locally and set the same values in your hosting provider. Never commit `.env.local`.
+Fill `.env` locally and set the same values in your hosting provider. Never commit `.env`.
 
 | Variable | Purpose |
 | --- | --- |
@@ -25,12 +25,12 @@ Fill `.env.local` locally and set the same values in your hosting provider. Neve
 | `NEXT_PUBLIC_LINKEDIN_URL` | LinkedIn profile link shown in the hero and footer. |
 | `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | [Web3Forms](https://web3forms.com/) access key for contact form delivery. Verify the receiving email address in Web3Forms. This key is exposed in browser code by design. |
 
-The sample profile formats are in `.env.example`; leave a value blank until you have the real one. `NEXT_PUBLIC_` values appear on the public site, so do not put secrets in them. Git ignores `.env.local` and other `.env*` files except `.env.example`. Restart the dev server after editing `.env.local`. Until the form key is configured, the form shows an email fallback if `NEXT_PUBLIC_CONTACT_EMAIL` is set. The resume download uses `public/Akash_Meena_Resume.pdf`.
+The sample profile formats are in `.env.example`; leave a value blank until you have the real one. `NEXT_PUBLIC_` values appear on the public site, so do not put secrets in them. Git ignores `.env` and other `.env*` files except `.env.example`. Restart the dev server after editing `.env`. Until the form key is configured, the form shows an email fallback if `NEXT_PUBLIC_CONTACT_EMAIL` is set. The resume download uses `public/Akash_Meena_Resume.pdf`.
 
 ## Project structure
 
-- `app/`: page, custom 404 page, layout, global theme/font, and SEO routes.
-- `components/`: portfolio sections and shared header/footer.
+- `app/`: page, 404 routing, layout, global theme/font, and SEO routes.
+- `components/`: portfolio sections, shared header/footer, and the 404 UI.
 - `lib/`: environment-based public contact details.
 - `public/`: public resume PDF.
 

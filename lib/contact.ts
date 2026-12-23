@@ -1,7 +1,8 @@
 function publicProfileUrl(value: string | undefined) {
   if (!value) return "";
   try {
-    const url = new URL(value.trim());
+    const trimmed = value.trim();
+    const url = new URL(/^[a-z][a-z\d+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`);
     return url.protocol === "https:" ? url.toString() : "";
   } catch {
     return "";
