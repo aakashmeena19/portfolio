@@ -45,7 +45,6 @@ export default function Contact() {
     const form = e.currentTarget;
     const data = new FormData(form);
     data.set("access_key", ACCESS_KEY);
-    data.set("subject", "New message from Akash Meena's portfolio");
     setStatus("sending");
     try {
       const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
@@ -74,6 +73,7 @@ export default function Contact() {
         </div>
         <label className="block text-sm font-semibold">Your name<input name="name" required autoComplete="name" placeholder="Priya Sharma" className={field} /></label>
         <label className="block text-sm font-semibold">Your email<input name="email" type="email" required autoComplete="email" placeholder="priya@company.com" className={field} /></label>
+        <label className="block text-sm font-semibold">Subject<input name="subject" type="text" required maxLength={120} placeholder="Full stack developer opportunity" className={field} /></label>
         <label className="block text-sm font-semibold">Message<textarea name="message" rows={4} required placeholder="We have a full stack role and would like to talk..." className={`${field} resize-none`} /></label>
         <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         <button type="submit" disabled={status === "sending"} className="w-full rounded-xl bg-gradient-to-r from-fuchsia-600 to-blue-600 py-3.5 font-semibold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60">
